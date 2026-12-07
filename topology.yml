@@ -1,0 +1,43 @@
+name: test-as
+hosts:
+  - name: kali-linux-redteam-workstation
+    base_box:
+      image: Kali-Linux-RedTeam-Workstation
+      mgmt_user: ubuntu
+    flavor: crczp.medium
+  - name: ubuntu-juiceshop-application
+    base_box:
+      image: Ubuntu-JuiceShop-Application
+      mgmt_user: ubuntu
+    flavor: standard.medium
+routers:
+  - name: linux-advanced-router
+    base_box:
+      image: Linux-Advanced-Router
+      mgmt_user: ubuntu
+    flavor: standard.small
+networks:
+  - name: net-1
+    cidr: 10.10.1.0/24
+    accessible_by_user: true
+    hidden: false
+  - name: net-2
+    cidr: 10.10.2.0/24
+    accessible_by_user: true
+    hidden: false
+net_mappings:
+  - host: kali-linux-redteam-workstation
+    network: net-1
+    ip: 10.10.1.10
+  - host: ubuntu-juiceshop-application
+    network: net-2
+    ip: 10.10.2.10
+router_mappings:
+  - router: linux-advanced-router
+    network: net-1
+    ip: 10.10.1.1
+  - router: linux-advanced-router
+    network: net-2
+    ip: 10.10.2.1
+groups:
+  []
